@@ -1353,46 +1353,49 @@ body.has-custom-cursor * {
 }
 
 /* ==========================================================================
-   05. CONTACT ME
+   06. CONTACT ME (chernobayv.tech minimal underlined links)
    ========================================================================== */
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
+.contact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
 }
 
-.contact-card {
+.contact-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.contact-lead {
+  font-size: clamp(1.08rem, 2vw, 1.28rem);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 680px;
+  margin-bottom: 2rem;
+}
+
+.contact-links-row {
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 1.35rem 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  text-align: left;
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
 }
 
-.contact-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.contact-label {
+.contact-underline-link {
   font-family: "DM Mono", monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--accent-soft);
+  font-size: 0.92rem;
+  color: var(--text);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border-strong);
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
-.contact-value {
-  font-size: 1.02rem;
-  font-weight: 600;
-}
-
-.contact-sub {
-  font-size: 0.82rem;
-  color: var(--text-muted);
+.contact-underline-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .site-footer {

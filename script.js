@@ -359,8 +359,8 @@ function initThemeToggle() {
 
   if (saved === "light" || saved === "dark") {
     root.setAttribute("data-theme", saved);
-  } else if (!root.getAttribute("data-theme")) {
-    root.setAttribute("data-theme", "dark");
+  } else {
+    root.setAttribute("data-theme", "light");
   }
   updateThemeLabel();
 

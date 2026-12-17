@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -17,7 +17,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <!-- Custom Cursor (desktop pointer devices only) -->
@@ -74,7 +74,7 @@
     <div class="sidenav-meta">
       <div class="status-pill">
         <span class="pulse-dot"></span>
-        <span>open to research internships</span>
+        <span>seeking 2027 intl. internships</span>
       </div>
       <p class="meta-line">hyderabad · iit hyderabad</p>
       <p class="meta-hint">
@@ -83,7 +83,7 @@
       <div class="sidenav-controls">
         <button class="theme-btn" id="themeToggle" aria-label="Toggle Light/Dark theme">
           <span class="theme-icon">◐</span>
-          <span id="themeLabel">light mode</span>
+          <span id="themeLabel">dark mode</span>
         </button>
         <a href="./Ruthvik_Jayaditya_CV.pdf" target="_blank" rel="noopener" class="cv-mini-link">
           cv.pdf ↗
@@ -98,7 +98,7 @@
     <div class="top-utility-bar">
       <button class="theme-pill-top" id="themeToggleTop" type="button" aria-label="Switch Light or Dark mode">
         <span class="theme-dot"></span>
-        <span id="themeLabelTop">light mode</span>
+        <span id="themeLabelTop">dark mode</span>
       </button>
     </div>
 
@@ -187,8 +187,9 @@
         <li>
           <span class="chevron">&gt;</span>
           <span>
-            outside the lab: marathon runner, basketball player, and avid reader — fluent in
-            English, Hindi &amp; Telugu.
+            outside the lab: <span class="hl-chip hl-yellow">sketching</span>,
+            <span class="hl-chip hl-blue">programming</span>, solo travelling,
+            <span class="hl-chip hl-green">B1 German</span>, and building in silico tech.
           </span>
         </li>
       </ul>
@@ -819,57 +820,47 @@
     </section>
 
     <!-- =========================================================
-         06. CONTACT ME (#contact)
+         06. CONTACT ME (#contact — chernobayv.tech minimal style)
          ========================================================= -->
     <section id="contact" class="section-block contact-section">
-      <div class="section-head">
-        <span class="section-eyebrow">06 // CONTACT ME</span>
-        <h2 class="section-title">Let's Collaborate</h2>
-        <p class="section-desc">
-          Open to computational biology research internships, bioinformatics collaborations, and
-          scientific software projects.
-        </p>
+      <div class="contact-kicker">
+        <span class="contact-dot"></span>
+        <span class="mono-label">contact</span>
       </div>
 
-      <div class="contact-grid">
+      <p class="contact-lead">
+        Seeking international multidisciplinary research internships for 2027 in computational
+        biology, bioinformatics, whole-brain emulation, or in silico systems. Let's build something.
+      </p>
+
+      <div class="contact-links-row">
+        <a href="mailto:iamruthvik1@gmail.com" class="contact-underline-link">
+          iamruthvik1@gmail.com
+        </a>
         <a
           href="https://www.linkedin.com/in/ruthvik-jayaditya-3a157b374"
           target="_blank"
           rel="noopener"
-          class="contact-card"
+          class="contact-underline-link"
         >
-          <span class="contact-label">LINKEDIN</span>
-          <span class="contact-value">ruthvik-jayaditya-3a157b374 ↗</span>
-          <span class="contact-sub">Research updates &amp; academic profile</span>
+          linkedin ↗
         </a>
-
         <a
           href="https://github.com/iamruthvik1-cyber"
           target="_blank"
           rel="noopener"
-          class="contact-card"
+          class="contact-underline-link"
         >
-          <span class="contact-label">GITHUB</span>
-          <span class="contact-value">github.com/iamruthvik1-cyber ↗</span>
-          <span class="contact-sub">Pipelines, GIS ML &amp; lab web repositories</span>
+          github ↗
         </a>
-
         <a
           href="./Ruthvik_Jayaditya_CV.pdf"
           target="_blank"
           rel="noopener"
-          class="contact-card"
+          class="contact-underline-link"
         >
-          <span class="contact-label">CURRICULUM VITAE</span>
-          <span class="contact-value">Ruthvik_Jayaditya_CV.pdf ↗</span>
-          <span class="contact-sub">Full academic &amp; lab experience summary</span>
+          cv.pdf ↗
         </a>
-
-        <button class="contact-card contact-copy" id="copyHandleBtn" type="button">
-          <span class="contact-label">QUICK HANDLE</span>
-          <span class="contact-value">iamruthvik1-cyber</span>
-          <span class="contact-sub" id="copyHandleStatus">Click to copy GitHub handle</span>
-        </button>
       </div>
 
       <footer class="site-footer">
@@ -919,6 +910,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

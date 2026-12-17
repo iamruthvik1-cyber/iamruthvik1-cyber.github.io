@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruthvik Jayaditya — Computational Biology &amp; Bioinformatics</title>
+  <meta
+    name="description"
+    content="Portfolio of Ruthvik Jayaditya — Undergraduate Researcher in Computational Biology, Bioinformatics Pipelines, Whole-Brain Emulation, and Metabolic Systems Biology."
+  />
+
+  <!-- Google Fonts: Instrument Serif, DM Sans, DM Mono, Playfair Display, Syne, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@900&family=Syne:wght@800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <!-- Custom Cursor (desktop pointer devices only) -->
+  <div id="cur" aria-hidden="true"></div>
+  <div id="cur-ring" aria-hidden="true"></div>
+
+  <!-- Architectural 56px Grid Background (from halilcolak.vercel.app) -->
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-bar">
+    <a href="#me" class="mobile-brand">
+      <span class="brand-strong">Ruthvik</span>
+      <span class="brand-muted">Jayaditya</span>
+    </a>
+    <div class="mobile-actions">
+      <button class="theme-btn" id="themeToggleMobile" aria-label="Toggle theme" title="Switch Light / Dark theme">
+        <span class="theme-icon">◐</span>
+      </button>
+      <button class="menu-btn" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        menu
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#me" class="drawer-link">01. about me</a>
+    <a href="#projects" class="drawer-link">02. projects</a>
+    <a href="#source-codes" class="drawer-link">03. ascii &amp; source codes</a>
+    <a href="#experience" class="drawer-link">04. experience</a>
+    <a href="#skills" class="drawer-link">05. skills</a>
+    <a href="#contact" class="drawer-link">06. contact</a>
+    <a href="./Ruthvik_Jayaditya_CV.pdf" target="_blank" rel="noopener" class="drawer-link">cv.pdf ↗</a>
+  </nav>
+
+  <!-- Fixed Left Sidenav (from chernobayv.tech) -->
+  <aside class="sidenav" aria-label="Primary Navigation">
+    <div class="sidenav-top">
+      <div class="sidenav-brand">
+        <span class="brand-dot"></span>
+        <span class="mono-label">ruthvik.bio</span>
+      </div>
+      <nav class="sidenav-links">
+        <a href="#me" class="nav-link active" data-section="me">about me</a>
+        <a href="#projects" class="nav-link" data-section="projects">projects</a>
+        <a href="#source-codes" class="nav-link" data-section="source-codes">ascii codes</a>
+        <a href="#experience" class="nav-link" data-section="experience">experience</a>
+        <a href="#skills" class="nav-link" data-section="skills">skills</a>
+        <a href="#contact" class="nav-link" data-section="contact">contact</a>
+      </nav>
+    </div>
+
+    <div class="sidenav-meta">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>open to research internships</span>
+      </div>
+      <p class="meta-line">hyderabad · iit hyderabad</p>
+      <p class="meta-hint">
+        psst — hover the name &amp; inspect ASCII source cards ✶
+      </p>
+      <div class="sidenav-controls">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle Light/Dark theme">
+          <span class="theme-icon">◐</span>
+          <span id="themeLabel">light mode</span>
+        </button>
+        <a href="./Ruthvik_Jayaditya_CV.pdf" target="_blank" rel="noopener" class="cv-mini-link">
+          cv.pdf ↗
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Column -->
+  <main class="main-wrap">
+    <!-- Top-Right Quick Theme Switcher (always visible) -->
+    <div class="top-utility-bar">
+      <button class="theme-pill-top" id="themeToggleTop" type="button" aria-label="Switch Light or Dark mode">
+        <span class="theme-dot"></span>
+        <span id="themeLabelTop">light mode</span>
+      </button>
+    </div>
+
+    <!-- =========================================================
+         01. HERO / NAME PAGE + ABOUT ME (#me)
+         ========================================================= -->
+    <section id="me" class="hero-section">
+      <div class="hero-eyebrow fade-up" style="--delay: 0.04s">
+        <span class="eyebrow-tag">01 // ABOUT ME</span>
+        <span class="eyebrow-sep">·</span>
+        <span class="eyebrow-loc">undergraduate researcher · systems biology</span>
+      </div>
+
+      <!-- Signature Name Display: Stranger Things Intro Convergence + chernobayv.tech Glitch-Burst Hover -->
+      <div class="hero-name-stage" id="heroNameStage">
+        <div class="st-bar st-bar-top" aria-hidden="true"></div>
+        <a
+          href="https://www.linkedin.com/in/ruthvik-jayaditya-3a157b374"
+          target="_blank"
+          rel="noopener"
+          id="heroName"
+          class="hero-name-link st-animate"
+          aria-label="Ruthvik Jayaditya — LinkedIn Profile"
+        >
+          <span class="hero-name-base st-title">
+            <span class="st-line st-line-1">
+              <span class="st-cap">R</span>uthvi<span class="st-cap">k</span>
+            </span>
+            <span class="st-line st-line-2">
+              <span class="st-cap">J</span>ayadity<span class="st-cap">a</span>
+            </span>
+          </span>
+
+          <!-- Glitch-Burst Multi-Font Slices on Hover -->
+          <span class="glitch-wrap" aria-hidden="true">
+            <span class="gf gf1">Ruthvik<br />Jayaditya</span>
+            <span class="gf gf2">Ruthvik<br />Jayaditya</span>
+            <span class="gf gf3">Ruthvik<br />Jayaditya</span>
+            <span class="gf gf4">Ruthvik<br />Jayaditya</span>
+          </span>
+        </a>
+        <div class="st-bar st-bar-bottom" aria-hidden="true"></div>
+        <button type="button" class="replay-intro-btn" id="replayIntroBtn" title="Replay Stranger Things title intro">
+          ↻ replay intro
+        </button>
+      </div>
+
+      <!-- Subtitle Pill Row -->
+      <div class="hero-subtitle fade-up" style="--delay: 0.16s">
+        <span class="hl-chip hl-yellow">Undergraduate Researcher</span>
+        <span class="mono-school">@IIT Hyderabad · Computational &amp; Systems Biology</span>
+      </div>
+
+      <!-- Tagline with underline + outline pill -->
+      <p class="hero-tagline fade-up" style="--delay: 0.22s">
+        i <span class="ul-heavy">engineer</span> reproducible pipelines and
+        <span class="hl-outline">model complex biosystems</span> — from cancer metabolism and
+        whole-brain emulation to full-stack scientific tools.
+      </p>
+
+      <!-- Info List with Monospace > Chevrons & Pastel Chips -->
+      <ul class="info-list fade-up" style="--delay: 0.28s">
+        <li>
+          <span class="chevron">&gt;</span>
+          <span>
+            research intern at <span class="hl-chip hl-blue">BNSB Lab, IIT Hyderabad</span> — building
+            kingdom-aware eukaryotic &amp; fungal genome-annotation pipelines in
+            <span class="hl-chip hl-green">Nextflow DSL2</span>.
+          </span>
+        </li>
+        <li>
+          <span class="chevron">&gt;</span>
+          <span>
+            undergraduate researcher in <span class="hl-chip hl-purple">Disease Biology</span> —
+            benchmarking <span class="hl-chip hl-orange">Human1 GEM</span> metabolic flux knockouts
+            against DepMap CRISPR screens &amp; exploring <span class="hl-chip hl-teal">Whole-Brain Emulation</span>.
+          </span>
+        </li>
+        <li>
+          <span class="chevron">&gt;</span>
+          <span>
+            shipped a full-stack <span class="hl-chip hl-teal">Coral-Reef Early-Warning GIS</span>
+            platform fusing satellite datasets with geospatial Random Forest models.
+          </span>
+        </li>
+        <li>
+          <span class="chevron">&gt;</span>
+          <span>
+            outside the lab: marathon runner, basketball player, and avid reader — fluent in
+            English, Hindi &amp; Telugu.
+          </span>
+        </li>
+      </ul>
+
+      <!-- Primary CTAs -->
+      <div class="hero-actions fade-up" style="--delay: 0.34s">
+        <a href="#projects" class="btn-primary">explore projects &amp; ASCII code</a>
+        <a href="./Ruthvik_Jayaditya_CV.pdf" target="_blank" rel="noopener" class="btn-ghost">
+          view resume (PDF) ↗
+        </a>
+        <a href="https://github.com/iamruthvik1-cyber" target="_blank" rel="noopener" class="btn-ghost">
+          github.com/iamruthvik1-cyber ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02. PROJECTS (#projects)
+         ========================================================= -->
+    <section id="projects" class="section-block">
+      <div class="section-head">
+        <span class="section-eyebrow">02 // PROJECTS</span>
+        <h2 class="section-title">Selected Research &amp; Engineering</h2>
+        <p class="section-desc">
+          Bioinformatics workflows, cancer metabolic modelling, whole-brain emulation, and
+          geospatial ML platforms — with inspectable source code.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Kingdom-Aware Eukaryote & Fungal Annotation Pipeline -->
+        <article class="project-card" data-project="nextflow-annotation">
+          <div class="project-top">
+            <div class="project-meta">
+              <span class="project-index">01</span>
+              <span class="hl-chip hl-green">Bioinformatics Workflow</span>
+              <span class="project-year">2026</span>
+            </div>
+            <div class="project-links">
+              <button class="code-trigger" data-open-modal="nextflow-annotation">
+                [ source code ]
+              </button>
+              <a
+                href="https://github.com/iamruthvik1-cyber"
+                target="_blank"
+                rel="noopener"
+                class="repo-link"
+              >
+                github ↗
+              </a>
+            </div>
+          </div>
+
+          <h3 class="project-title">
+            Kingdom-Aware Eukaryote &amp; Fungal Genome Annotation Pipeline
+          </h3>
+          <p class="project-summary">
+            Engineered a modular Nextflow DSL2 / nf-core workflow for automated gene prediction,
+            structural annotation, and functional characterization across eukaryotic and fungal
+            genomes using Funannotate, Prokka, and AUGUSTUS in containerized environments.
+          </p>
+
+          <div class="project-tags">
+            <span>Nextflow DSL2</span>
+            <span>nf-core</span>
+            <span>Funannotate</span>
+            <span>AUGUSTUS</span>
+            <span>Prokka</span>
+            <span>Docker / Conda</span>
+          </div>
+        </article>
+
+        <!-- Project 2: Context-Specific Cancer Metabolic Vulnerability Mapping -->
+        <article class="project-card" data-project="cancer-gem">
+          <div class="project-top">
+            <div class="project-meta">
+              <span class="project-index">02</span>
+              <span class="hl-chip hl-purple">Cancer Systems Biology</span>
+              <span class="project-year">2026</span>
+            </div>
+            <div class="project-links">
+              <button class="code-trigger" data-open-modal="cancer-gem">
+                [ source code ]
+              </button>
+              <a
+                href="https://github.com/iamruthvik1-cyber"
+                target="_blank"
+                rel="noopener"
+                class="repo-link"
+              >
+                github ↗
+              </a>
+            </div>
+          </div>
+
+          <h3 class="project-title">
+            Context-Specific Cancer Metabolic Vulnerability Mapping
+          </h3>
+          <p class="project-summary">
+            Automated in silico genomics pipeline integrating DepMap multi-omics with the Human1
+            Genome-Scale Metabolic Model (GEM) to simulate gene knockouts via Flux Balance
+            Analysis (FBA) and benchmark predicted essentiality against CRISPR screens (AUROC &amp;
+            Precision-Recall).
+          </p>
+
+          <div class="project-tags">
+            <span>COBRApy</span>
+            <span>Human1 GEM</span>
+            <span>Flux Balance Analysis</span>
+            <span>DepMap CRISPR</span>
+            <span>Scikit-learn</span>
+            <span>AUROC / PR</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Global Coral-Reef Vulnerability & Hydrodynamic Early-Warning Platform -->
+        <article class="project-card" data-project="coral-reef">
+          <div class="project-top">
+            <div class="project-meta">
+              <span class="project-index">03</span>
+              <span class="hl-chip hl-teal">Full-Stack &amp; Geospatial ML</span>
+              <span class="project-year">2026</span>
+            </div>
+            <div class="project-links">
+              <button class="code-trigger" data-open-modal="coral-reef">
+                [ source code ]
+              </button>
+              <a
+                href="https://github.com/iamruthvik1-cyber/coral-reef-vulnerability-system"
+                target="_blank"
+                rel="noopener"
+                class="repo-link"
+              >
+                repo ↗
+              </a>
+            </div>
+          </div>
+
+          <h3 class="project-title">
+            Compound Coral-Reef Vulnerability &amp; Early-Warning System
+          </h3>
+          <p class="project-summary">
+            Full-stack geospatial platform for Indian reef ecosystems integrating satellite SST,
+            climate anomalies, and benthic survey datasets with Random Forest risk indexing and an
+            interactive Leaflet Web GIS early-warning interface.
+          </p>
+
+          <div class="project-tags">
+            <span>QGIS / PyQGIS</span>
+            <span>Random Forest</span>
+            <span>Leaflet Web GIS</span>
+            <span>Python</span>
+            <span>Geospatial ML</span>
+          </div>
+        </article>
+
+        <!-- Project 4: BNSB Lab Website -->
+        <article class="project-card" data-project="bnsb-web">
+          <div class="project-top">
+            <div class="project-meta">
+              <span class="project-index">04</span>
+              <span class="hl-chip hl-orange">Scientific Web Engineering</span>
+              <span class="project-year">2026</span>
+            </div>
+            <div class="project-links">
+              <button class="code-trigger" data-open-modal="bnsb-web">
+                [ source code ]
+              </button>
+              <a
+                href="https://github.com/iamruthvik1-cyber/BNSB-Lab-Website-"
+                target="_blank"
+                rel="noopener"
+                class="repo-link"
+              >
+                repo ↗
+              </a>
+            </div>
+          </div>
+
+          <h3 class="project-title">
+            BNSB Lab Website — Biological Networks &amp; Systems Biology Lab
+          </h3>
+          <p class="project-summary">
+            Official web presence for Dr. Abhishek Subramanian's Biological Networks and Systems
+            Biology Lab at IIT Hyderabad, showcasing publications, metabolic modelling research,
+            team members, and lab resources.
+          </p>
+
+          <div class="project-tags">
+            <span>HTML / CSS / JS</span>
+            <span>Research Portal</span>
+            <span>IIT Hyderabad</span>
+            <span>UI Engineering</span>
+          </div>
+        </article>
+
+        <!-- Project 5: Whole-Brain Emulation & Spiking Connectome Simulation -->
+        <article class="project-card" data-project="whole-brain">
+          <div class="project-top">
+            <div class="project-meta">
+              <span class="project-index">05</span>
+              <span class="hl-chip hl-yellow">Computational Neuroscience</span>
+              <span class="project-year">2026</span>
+            </div>
+            <div class="project-links">
+              <button class="code-trigger" data-open-modal="whole-brain">
+                [ source code ]
+              </button>
+              <a
+                href="https://github.com/iamruthvik1-cyber"
+                target="_blank"
+                rel="noopener"
+                class="repo-link"
+              >
+                github ↗
+              </a>
+            </div>
+          </div>
+
+          <h3 class="project-title">
+            Whole-Brain Emulation (WBE) &amp; Spiking Connectome Simulation
+          </h3>
+          <p class="project-summary">
+            In silico neural connectome emulation modelling large-scale spiking dynamics using
+            Leaky Integrate-and-Fire (LIF) and conductance-based neuron populations, synaptic
+            weight matrices, and emergent network oscillations for whole-brain state simulation.
+          </p>
+
+          <div class="project-tags">
+            <span>Whole-Brain Emulation</span>
+            <span>Connectome Graph</span>
+            <span>Spiking Neural Nets</span>
+            <span>Python / NumPy</span>
+            <span>Dynamical Systems</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03. SOURCE CODES & ASCII ARTWORKS — IG ARCHIVE (#source-codes)
+         ========================================================= -->
+    <section id="source-codes" class="section-block">
+      <div class="section-head">
+        <span class="section-eyebrow">03 // SOURCE CODES &amp; ASCII ARTWORKS</span>
+        <h2 class="section-title">Generative ASCII &amp; WebGL Art (IG Source Codes)</h2>
+        <p class="section-desc">
+          Interactive 3D ASCII and WebGL botanical artworks built for Instagram. Preview them live,
+          open full-screen, or grab the complete HTML source code.
+        </p>
+      </div>
+
+      <div class="ig-vault-grid">
+        <!-- Artwork 1: Illusionary Garden -->
+        <article class="ig-card">
+          <div class="ig-card-head">
+            <div>
+              <span class="mono-label">ASCII_01 // 3D ASCII BOTANICAL</span>
+              <h3 class="ig-title">Illusionary Garden</h3>
+            </div>
+            <div class="ig-actions">
+              <a href="./ascii/illusionary-garden.html" target="_blank" rel="noopener" class="repo-link">
+                open live ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="ig-preview-frame">
+            <iframe
+              src="./ascii/illusionary-garden.html"
+              title="Illusionary Garden — 3D ASCII Botanical Masterpiece"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="ig-footer-actions">
+            <button class="code-trigger" data-open-file="./ascii/illusionary-garden.html" data-file-title="Illusionary Garden — 3D ASCII">
+              [ view source code ]
+            </button>
+            <button class="ascii-copy-btn" data-copy-file="./ascii/illusionary-garden.html">
+              copy source
+            </button>
+            <a href="./ascii/illusionary-garden.html" download class="ascii-copy-btn">
+              download .html
+            </a>
+          </div>
+        </article>
+
+        <!-- Artwork 2: Lily Point-Lines -->
+        <article class="ig-card">
+          <div class="ig-card-head">
+            <div>
+              <span class="mono-label">ASCII_02 // WEBGL POINT-LINES</span>
+              <h3 class="ig-title">Lily Point-Lines</h3>
+            </div>
+            <div class="ig-actions">
+              <a href="./ascii/lilies.html" target="_blank" rel="noopener" class="repo-link">
+                open live ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="ig-preview-frame">
+            <iframe
+              src="./ascii/lilies.html"
+              title="Lily Point-Lines WebGL Artwork"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="ig-footer-actions">
+            <button class="code-trigger" data-open-file="./ascii/lilies.html" data-file-title="Lily Point-Lines">
+              [ view source code ]
+            </button>
+            <button class="ascii-copy-btn" data-copy-file="./ascii/lilies.html">
+              copy source
+            </button>
+            <a href="./ascii/lilies.html" download class="ascii-copy-btn">
+              download .html
+            </a>
+          </div>
+        </article>
+
+        <!-- Artwork 3: Sunflower Point-Lines -->
+        <article class="ig-card">
+          <div class="ig-card-head">
+            <div>
+              <span class="mono-label">ASCII_03 // WEBGL POINT-LINES</span>
+              <h3 class="ig-title">Sunflower Point-Lines</h3>
+            </div>
+            <div class="ig-actions">
+              <a href="./ascii/sunflowers.html" target="_blank" rel="noopener" class="repo-link">
+                open live ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="ig-preview-frame">
+            <iframe
+              src="./ascii/sunflowers.html"
+              title="Sunflower Point-Lines WebGL Artwork"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="ig-footer-actions">
+            <button class="code-trigger" data-open-file="./ascii/sunflowers.html" data-file-title="Sunflower Point-Lines">
+              [ view source code ]
+            </button>
+            <button class="ascii-copy-btn" data-copy-file="./ascii/sunflowers.html">
+              copy source
+            </button>
+            <a href="./ascii/sunflowers.html" download class="ascii-copy-btn">
+              download .html
+            </a>
+          </div>
+        </article>
+
+        <!-- Artwork 4: Sunflowers Contour Canvas -->
+        <article class="ig-card">
+          <div class="ig-card-head">
+            <div>
+              <span class="mono-label">ASCII_04 // CANVAS CONTOUR ART</span>
+              <h3 class="ig-title">Sunflowers (Contour Canvas)</h3>
+            </div>
+            <div class="ig-actions">
+              <a href="./ascii/wow.html" target="_blank" rel="noopener" class="repo-link">
+                open live ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="ig-preview-frame">
+            <iframe
+              src="./ascii/wow.html"
+              title="Sunflowers Contour Canvas Artwork"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="ig-footer-actions">
+            <button class="code-trigger" data-open-file="./ascii/wow.html" data-file-title="Sunflowers (Contour Canvas)">
+              [ view source code ]
+            </button>
+            <button class="ascii-copy-btn" data-copy-file="./ascii/wow.html">
+              copy source
+            </button>
+            <a href="./ascii/wow.html" download class="ascii-copy-btn">
+              download .html
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04. EXPERIENCE & TRAINING (#experience)
+         ========================================================= -->
+    <section id="experience" class="section-block">
+      <div class="section-head">
+        <span class="section-eyebrow">04 // EXPERIENCE &amp; TRAINING</span>
+        <h2 class="section-title">Research &amp; Lab Experience</h2>
+        <p class="section-desc">
+          Hands-on computational biology research at IIT Hyderabad and in Disease Biology, backed by
+          specialized wet-lab and bioinformatics training.
+        </p>
+      </div>
+
+      <!-- Hairline-divided Experience Cards -->
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-left">
+            <span class="exp-date">May 2026 — Present</span>
+            <span class="exp-org">IIT Hyderabad</span>
+            <span class="exp-badge">Research Intern</span>
+          </div>
+          <div class="exp-right">
+            <h3 class="exp-role">
+              Biological Networks &amp; Systems Biology Lab (Dept. of Biotechnology)
+            </h3>
+            <p class="exp-guide">Guide: Dr. Abhishek Subramanian</p>
+            <ul class="exp-bullets">
+              <li>
+                Developing a kingdom-aware eukaryotic and fungal genome-annotation pipeline using
+                Nextflow / nf-core DSL2.
+              </li>
+              <li>
+                Applying constraint-based genome-scale metabolic modelling, pathway analysis, and
+                biological network visualization.
+              </li>
+              <li>
+                Integrating Funannotate, Prokka, AUGUSTUS, Linux/Bash, and web interfaces into
+                reproducible workflows.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-left">
+            <span class="exp-date">Jul 2026 — Present</span>
+            <span class="exp-org">Disease Biology Lab</span>
+            <span class="exp-badge">Undergraduate Researcher</span>
+          </div>
+          <div class="exp-right">
+            <h3 class="exp-role">
+              Disease Biology Lab (Dept. of Biosciences &amp; Biotechnology)
+            </h3>
+            <p class="exp-guide">Project: Context-Specific Cancer Metabolic Vulnerability Mapping</p>
+            <ul class="exp-bullets">
+              <li>
+                Integrating DepMap multi-omics with the Human1 GEM to test whether context-specific
+                metabolic models surpass expression alone in predicting cancer dependencies.
+              </li>
+              <li>
+                Simulating in silico gene knockouts via Flux Balance Analysis (FBA) and benchmarking
+                predicted essentiality against DepMap CRISPR screens using AUROC and
+                Precision-Recall metrics.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications Strip -->
+      <div class="certs-box">
+        <div class="certs-header">
+          <span class="mono-label">CERTIFICATIONS &amp; WORKSHOPS</span>
+          <a
+            href="https://github.com/iamruthvik1-cyber/Ruthvik-certificates"
+            target="_blank"
+            rel="noopener"
+            class="repo-link"
+          >
+            verify certificates repo ↗
+          </a>
+        </div>
+        <div class="certs-grid">
+          <div class="cert-pill">
+            <span class="cert-name">Molecular Systems Biology &amp; Metabolism</span>
+            <span class="cert-issuer">BNSB Lab, IIT Hyderabad · Jul 2026</span>
+          </div>
+          <div class="cert-pill">
+            <span class="cert-name">Next-Generation Sequencing Analysis</span>
+            <span class="cert-issuer">OmniEdge Scientific · Aug 2026</span>
+          </div>
+          <div class="cert-pill">
+            <span class="cert-name">CRISPR/Cas9 &amp; Gene Editing</span>
+            <span class="cert-issuer">Biopractify · Jul 2026</span>
+          </div>
+          <div class="cert-pill">
+            <span class="cert-name">Bioinformatics Workshop</span>
+            <span class="cert-issuer">NIT Warangal · Apr 2026</span>
+          </div>
+          <div class="cert-pill">
+            <span class="cert-name">Oncology Training</span>
+            <span class="cert-issuer">CEMB</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05. SKILLS & EXPERTISE (#skills — halilcolak.vercel.app/#uzmanlik)
+         ========================================================= -->
+    <section id="skills" class="section-block">
+      <div class="section-head">
+        <span class="section-eyebrow">05 // EXPERTISE &amp; STACK</span>
+        <h2 class="section-title">What I Build &amp; Research</h2>
+        <p class="section-desc">
+          Core scientific computing pillars and the production stack behind my pipelines, models,
+          and web platforms.
+        </p>
+      </div>
+
+      <!-- 3-Column Hairline-Divided Card Grid (exact halilcolak.vercel.app/#uzmanlik pattern) -->
+      <div class="expertise-grid">
+        <div class="expertise-card">
+          <div class="expertise-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="3" />
+              <circle cx="5" cy="19" r="3" />
+              <circle cx="19" cy="19" r="3" />
+              <path d="M10.5 7.5L6.5 16.5" />
+              <path d="M13.5 7.5L17.5 16.5" />
+              <path d="M8 19h8" />
+            </svg>
+          </div>
+          <h3 class="expertise-title">Computational &amp; Systems Biology</h3>
+          <p class="expertise-body">
+            Constraint-based genome-scale metabolic modelling with COBRApy and Human1 GEM, Flux
+            Balance Analysis (FBA), cancer dependency mapping, and regulatory network analysis.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <div class="expertise-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="6" rx="2" />
+              <rect x="3" y="14" width="18" height="6" rx="2" />
+              <path d="M7 7h.01" />
+              <path d="M7 17h.01" />
+            </svg>
+          </div>
+          <h3 class="expertise-title">Bioinformatics &amp; Pipelines</h3>
+          <p class="expertise-body">
+            Reproducible Nextflow DSL2 and nf-core workflow architecture integrating Funannotate,
+            Prokka, and AUGUSTUS inside containerized Linux/Bash, Conda, and Docker environments.
+          </p>
+        </div>
+
+        <div class="expertise-card">
+          <div class="expertise-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <path d="M18 9l-5 5-4-4-3 3" />
+            </svg>
+          </div>
+          <h3 class="expertise-title">Full-Stack &amp; Quantitative ML</h3>
+          <p class="expertise-body">
+            Data science &amp; benchmarking in Python (NumPy, Pandas, Scikit-learn, SciPy),
+            Random Forest classification, AUROC/PR evaluation, and Web GIS platforms with QGIS/PyQGIS.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tech Stack Matrix (exact halilcolak.vercel.app/#uzmanlik 2-col matrix) -->
+      <div class="stack-matrix">
+        <div class="stack-row">
+          <div class="stack-cat">Systems Biology</div>
+          <div class="stack-pills">
+            <span class="stack-pill">COBRApy</span>
+            <span class="stack-pill">Human1 GEM</span>
+            <span class="stack-pill">Flux Balance Analysis (FBA)</span>
+            <span class="stack-pill">DepMap Multi-Omics</span>
+            <span class="stack-pill">Gene Regulatory Networks</span>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-cat">Pipelines &amp; CLI</div>
+          <div class="stack-pills">
+            <span class="stack-pill">Nextflow DSL2</span>
+            <span class="stack-pill">nf-core</span>
+            <span class="stack-pill">Funannotate</span>
+            <span class="stack-pill">Prokka</span>
+            <span class="stack-pill">AUGUSTUS</span>
+            <span class="stack-pill">Linux / Bash</span>
+            <span class="stack-pill">Docker / Conda</span>
+            <span class="stack-pill">Git / GitHub</span>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-cat">ML &amp; Data</div>
+          <div class="stack-pills">
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">NumPy</span>
+            <span class="stack-pill">Pandas</span>
+            <span class="stack-pill">Scikit-learn</span>
+            <span class="stack-pill">SciPy</span>
+            <span class="stack-pill">Random Forest</span>
+            <span class="stack-pill">AUROC / Precision-Recall</span>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-cat">Web &amp; GIS</div>
+          <div class="stack-pills">
+            <span class="stack-pill">HTML / CSS / JS</span>
+            <span class="stack-pill">Web GIS / Leaflet</span>
+            <span class="stack-pill">QGIS</span>
+            <span class="stack-pill">PyQGIS</span>
+          </div>
+        </div>
+
+        <div class="stack-row">
+          <div class="stack-cat">Wet Lab</div>
+          <div class="stack-pills">
+            <span class="stack-pill">Genomic DNA Extraction</span>
+            <span class="stack-pill">PCR &amp; Gel Electrophoresis</span>
+            <span class="stack-pill">Aseptic Technique</span>
+            <span class="stack-pill">CRISPR/Cas9 Principles</span>
+            <span class="stack-pill">Oncology Biosafety</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         06. CONTACT ME (#contact)
+         ========================================================= -->
+    <section id="contact" class="section-block contact-section">
+      <div class="section-head">
+        <span class="section-eyebrow">06 // CONTACT ME</span>
+        <h2 class="section-title">Let's Collaborate</h2>
+        <p class="section-desc">
+          Open to computational biology research internships, bioinformatics collaborations, and
+          scientific software projects.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <a
+          href="https://www.linkedin.com/in/ruthvik-jayaditya-3a157b374"
+          target="_blank"
+          rel="noopener"
+          class="contact-card"
+        >
+          <span class="contact-label">LINKEDIN</span>
+          <span class="contact-value">ruthvik-jayaditya-3a157b374 ↗</span>
+          <span class="contact-sub">Research updates &amp; academic profile</span>
+        </a>
+
+        <a
+          href="https://github.com/iamruthvik1-cyber"
+          target="_blank"
+          rel="noopener"
+          class="contact-card"
+        >
+          <span class="contact-label">GITHUB</span>
+          <span class="contact-value">github.com/iamruthvik1-cyber ↗</span>
+          <span class="contact-sub">Pipelines, GIS ML &amp; lab web repositories</span>
+        </a>
+
+        <a
+          href="./Ruthvik_Jayaditya_CV.pdf"
+          target="_blank"
+          rel="noopener"
+          class="contact-card"
+        >
+          <span class="contact-label">CURRICULUM VITAE</span>
+          <span class="contact-value">Ruthvik_Jayaditya_CV.pdf ↗</span>
+          <span class="contact-sub">Full academic &amp; lab experience summary</span>
+        </a>
+
+        <button class="contact-card contact-copy" id="copyHandleBtn" type="button">
+          <span class="contact-label">QUICK HANDLE</span>
+          <span class="contact-value">iamruthvik1-cyber</span>
+          <span class="contact-sub" id="copyHandleStatus">Click to copy GitHub handle</span>
+        </button>
+      </div>
+
+      <footer class="site-footer">
+        <span>© 2026 Ruthvik Jayaditya · Hosted on GitHub Pages</span>
+        <span class="footer-ascii">crafted with &lt;monospace /&gt; &amp; systems biology</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       INTERACTIVE ASCII & SOURCE CODE MODAL
+       ========================================================= -->
+  <div class="modal-backdrop" id="codeModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label" id="modalTag">PROJECT SOURCE</span>
+          <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        </div>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close source viewer">✕ esc</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-tab="source" role="tab" aria-selected="true">
+          Source Code
+        </button>
+        <button class="modal-tab" data-tab="ascii" role="tab" aria-selected="false">
+          ASCII Blueprint Source
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="code-toolbar">
+          <span class="code-filename" id="modalFilename">main.nf</span>
+          <div class="code-toolbar-actions">
+            <button class="ascii-copy-btn" id="copyModalCodeBtn">copy code</button>
+            <a href="#" target="_blank" rel="noopener" class="repo-link" id="modalRepoLink">
+              open on github ↗
+            </a>
+          </div>
+        </div>
+        <pre class="modal-pre"><code id="modalCodeContent"></code></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>

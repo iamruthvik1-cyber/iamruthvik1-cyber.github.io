@@ -26,31 +26,31 @@ process CLASSIFY_AND_MASK {
     output: tuple val(genome.baseName), path("*.masked.fa")
     script:
     """
-    RepeatMasker -pa \${task.cpus} -species fungi -xsmall ${genome}
-    mv ${genome}.masked ${genome.baseName}.masked.fa
+    RepeatMasker -pa \${task.cpus} -species fungi -xsmall \${genome}
+    mv \${genome}.masked \${genome.baseName}.masked.fa
     """
 }
 
 process ANNOTATE_PROKARYOTE {
     container 'quay.io/biocontainers/prokka:1.14.6--pl5321hdfd78af_4'
     input:  tuple val(sample), path(masked_fa)
-    output: path("${sample}_prokka/*")
+    output: path("\${sample}_prokka/*")
     script:
     """
-    prokka --outdir ${sample}_prokka --prefix ${sample} --cpus \${task.cpus} ${masked_fa}
+    prokka --outdir \${sample}_prokka --prefix \${sample} --cpus \${task.cpus} \${masked_fa}
     """
 }
 
 process ANNOTATE_EUKARYOTE {
     container 'quay.io/biocontainers/funannotate:1.8.15--pyhdfd78af_0'
     input:  tuple val(sample), path(masked_fa)
-    output: path("${sample}_funannotate/*")
+    output: path("\${sample}_funannotate/*")
     script:
     """
     funannotate predict \\
-        -i ${masked_fa} \\
-        -o ${sample}_funannotate \\
-        -s "${sample}" \\
+        -i \${masked_fa} \\
+        -o \${sample}_funannotate \\
+        -s "\${sample}" \\
         --augustus_species generic \\
         --cpus \${task.cpus}
     """

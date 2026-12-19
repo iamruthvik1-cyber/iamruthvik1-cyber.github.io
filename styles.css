@@ -97,6 +97,45 @@ html {
   background-color: var(--bg);
 }
 
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Top Scroll Progress Hairline (GSAP ScrollTrigger) */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), #e50914, var(--accent-soft));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 95;
+  pointer-events: none;
+}
+
+/* Vanta.js 3D Neural Network Canvas */
+#vanta-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.36;
+  transition: opacity 0.35s ease;
+  -webkit-mask-image: radial-gradient(ellipse at 65% 35%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 58%, transparent 90%);
+  mask-image: radial-gradient(ellipse at 65% 35%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.35) 58%, transparent 90%);
+}
+
+html[data-theme="dark"] #vanta-bg {
+  opacity: 0.45;
+}
+
 body {
   background-color: var(--bg);
   color: var(--text);
@@ -908,15 +947,49 @@ body.has-custom-cursor * {
 }
 
 .project-card {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
   padding: 1.65rem;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+}
+
+.project-card::before,
+.ig-card::before,
+.expertise-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(249, 115, 22, 0.11),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+.project-card:hover::before,
+.ig-card:hover::before,
+.expertise-card:hover::before {
+  opacity: 1;
+}
+
+.project-card > *,
+.ig-card > *,
+.expertise-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .project-card:hover {
   border-color: var(--border-strong);
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.22);
 }
 
 .project-top {
@@ -1073,6 +1146,8 @@ body.has-custom-cursor * {
 }
 
 .ig-card {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
@@ -1080,11 +1155,12 @@ body.has-custom-cursor * {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
 }
 
 .ig-card:hover {
   border-color: var(--border-strong);
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.22);
 }
 
 .ig-card-head {
@@ -1279,6 +1355,8 @@ body.has-custom-cursor * {
 }
 
 .expertise-card {
+  position: relative;
+  overflow: hidden;
   background: var(--bg);
   padding: 1.75rem;
   display: flex;

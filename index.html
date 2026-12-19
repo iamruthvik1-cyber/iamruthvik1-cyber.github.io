@@ -17,9 +17,15 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
+  <!-- Scroll Progress Hairline -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Vanta.js 3D Neural/Biological Network Background -->
+  <div id="vanta-bg" aria-hidden="true"></div>
+
   <!-- Custom Cursor (desktop pointer devices only) -->
   <div id="cur" aria-hidden="true"></div>
   <div id="cur-ring" aria-hidden="true"></div>
@@ -910,6 +916,12 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=7"></script>
+  <!-- Three.js + Vanta.js + GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

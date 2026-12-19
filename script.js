@@ -248,6 +248,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initCustomCursor();
   initStrangerThingsIntro();
   initThemeToggle();
+  initVanta();
+  initLenisAndGSAP();
+  initMicroInteractions();
   initMobileDrawer();
   initScrollSpy();
   initAsciiCopyButtons();
@@ -372,6 +375,7 @@ function initThemeToggle() {
       localStorage.setItem("rj-portfolio-theme", next);
     } catch {}
     updateThemeLabel();
+    initVanta();
   }
 
   function updateThemeLabel() {
@@ -647,4 +651,231 @@ function showToast(message) {
   toastTimer = setTimeout(() => {
     toast.classList.remove("show");
   }, 2200);
+}
+
+/* ==========================================================================
+   8. VANTA.JS 3D BIOLOGICAL / NEURAL NETWORK BACKGROUND
+   ========================================================================== */
+let vantaEffect = null;
+
+function initVanta() {
+  const el = document.getElementById("vanta-bg");
+  if (!el || typeof window.VANTA === "undefined" || !window.VANTA.NET) return;
+
+  if (vantaEffect) {
+    vantaEffect.destroy();
+    vantaEffect = null;
+  }
+
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
+  try {
+    vantaEffect = window.VANTA.NET({
+      el,
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.0,
+      minWidth: 200.0,
+      scale: 1.0,
+      scaleMobile: 1.0,
+      color: isLight ? 0xea580c : 0xf97316,
+      backgroundColor: isLight ? 0xffffff : 0x09090b,
+      points: 9.0,
+      maxDistance: 21.0,
+      spacing: 18.0,
+    });
+  } catch {
+    // Gracefully skip if WebGL is unavailable
+  }
+}
+
+/* ==========================================================================
+   9. LENIS INERTIAL SCROLL + GSAP SCROLLTRIGGER CHOREOGRAPHY
+   ========================================================================== */
+function initLenisAndGSAP() {
+  const hasGSAP = typeof window.gsap !== "undefined";
+  const hasScrollTrigger = typeof window.ScrollTrigger !== "undefined";
+  const hasLenis = typeof window.Lenis !== "undefined";
+
+  if (hasGSAP && hasScrollTrigger) {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  let lenis = null;
+  if (hasLenis) {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    if (hasGSAP && hasScrollTrigger) {
+      lenis.on("scroll", window.ScrollTrigger.update);
+      window.gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      window.gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+
+    // Smooth anchor navigation via Lenis
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          lenis.scrollTo(target, { offset: -20 });
+        }
+      });
+    });
+  }
+
+  if (!hasGSAP || !hasScrollTrigger) return;
+  const { gsap } = window;
+
+  // Top Scroll Progress Hairline
+  const progressBar = document.getElementById("scrollProgress");
+  if (progressBar) {
+    gsap.to(progressBar, {
+      scaleX: 1,
+      ease: "none",
+      scrollTrigger: {
+        trigger: document.body,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.25,
+      },
+    });
+  }
+
+  // Choreographed Section Headers
+  gsap.utils.toArray(".section-head").forEach((head) => {
+    gsap.from(head, {
+      y: 26,
+      opacity: 0,
+      duration: 0.75,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: head,
+        start: "top 86%",
+        once: true,
+      },
+    });
+  });
+
+  // Staggered Cards (Projects, IG ASCII Artworks, Experience, Expertise)
+  const revealGroups = [".project-card", ".ig-card", ".exp-item", ".expertise-card", ".stack-row"];
+  revealGroups.forEach((selector) => {
+    const items = gsap.utils.toArray(selector);
+    if (!items.length) return;
+
+    items.forEach((item, idx) => {
+      gsap.from(item, {
+        y: 28,
+        opacity: 0,
+        duration: 0.7,
+        delay: (idx % 3) * 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: item,
+          start: "top 88%",
+          once: true,
+        },
+      });
+    });
+  });
+}
+
+/* ==========================================================================
+   10. UNDERRATED MICRO-UI: MAGNETIC BUTTONS, 3D SPOTLIGHT TILT & SCRAMBLE
+   ========================================================================== */
+function initMicroInteractions() {
+  const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const hasGSAP = typeof window.gsap !== "undefined";
+
+  // 1. Radial Spotlight & Subtle 3D Tilt on Cards
+  if (isFinePointer) {
+    document.querySelectorAll(".project-card, .ig-card, .expertise-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+
+        if (hasGSAP && !card.classList.contains("expertise-card")) {
+          const rx = ((y - rect.height / 2) / rect.height) * -3.5;
+          const ry = ((x - rect.width / 2) / rect.width) * 3.5;
+          window.gsap.to(card, {
+            rotateX: rx,
+            rotateY: ry,
+            transformPerspective: 900,
+            duration: 0.35,
+            ease: "power2.out",
+          });
+        }
+      });
+
+      card.addEventListener("mouseleave", () => {
+        if (hasGSAP && !card.classList.contains("expertise-card")) {
+          window.gsap.to(card, {
+            rotateX: 0,
+            rotateY: 0,
+            duration: 0.55,
+            ease: "power3.out",
+          });
+        }
+      });
+    });
+
+    // 2. Magnetic Pull on Primary CTAs & Theme Pill
+    if (hasGSAP) {
+      document.querySelectorAll(".btn-primary, .theme-pill-top").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.24;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.24;
+          window.gsap.to(btn, { x: dx, y: dy, duration: 0.3, ease: "power2.out" });
+        });
+        btn.addEventListener("mouseleave", () => {
+          window.gsap.to(btn, { x: 0, y: 0, duration: 0.55, ease: "elastic.out(1, 0.45)" });
+        });
+      });
+    }
+  }
+
+  // 3. Monospace Kinetic Scramble on Sidenav Links
+  const glyphs = "abcdefghijklmnopqrstuvwxyz0123456789/_";
+  document.querySelectorAll(".sidenav-links .nav-link").forEach((link) => {
+    const original = link.textContent.trim();
+    let frame = null;
+
+    link.addEventListener("mouseenter", () => {
+      let iter = 0;
+      clearInterval(frame);
+      frame = setInterval(() => {
+        link.textContent = original
+          .split("")
+          .map((ch, i) => {
+            if (ch === " ") return " ";
+            if (i < iter) return original[i];
+            return glyphs[Math.floor(Math.random() * glyphs.length)];
+          })
+          .join("");
+        iter += 0.6;
+        if (iter >= original.length) {
+          clearInterval(frame);
+          link.textContent = original;
+        }
+      }, 24);
+    });
+  });
 }
